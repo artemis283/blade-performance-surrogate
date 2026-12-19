@@ -1,0 +1,19 @@
+# Python 3.11 (tested with 3.11.18, conda env "blade-surrogate")
+#
+# pyCGNS has no pip wheel for macOS arm64 and builds from source against HDF5.
+# Before `pip install -r requirements.txt`, install the build deps into the env:
+#   conda install -n blade-surrogate -c conda-forge hdf5=2.2.0 pkg-config
+#   export PKG_CONFIG_PATH=$CONDA_PREFIX/lib/pkgconfig
+# On Linux x86_64, conda-forge ships a prebuilt pycgns instead.
+
+# --- core (src/data/rotor37.py: numpy + plaid for reading raw CGNS) ---
+numpy==2.4.6
+pyplaid==0.1.15   # PLAID 0.1.x API (plaid.containers.dataset); plaid>=1.0 changed the API
+pyCGNS==6.3.5     # CGNS reader used by plaid
+
+# --- EDA only ---
+pandas==3.1.2
+matplotlib==3.11.2
+pyvista==0.49.3
+scikit-learn==1.9.1  # hard dependency of pyplaid 0.1.15 (pinned here for reproducibility)
+jupyter==1.1.1
