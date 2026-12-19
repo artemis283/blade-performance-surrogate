@@ -169,5 +169,97 @@
  "density_ideal_gas_R": {
   "mean": 287.00000000189726,
   "std": 1.2875693583752981e-05
+ },
+ "mesh_structure": {
+  "element_type": "QUAD_4 only",
+  "euler_characteristic": 1,
+  "hub_boundary_loop_nodes": 216,
+  "ogrid_shape": [
+   133,
+   216
+  ],
+  "cap_shape": [
+   13,
+   97
+  ],
+  "aerofoil_rings": [
+   27,
+   100
+  ],
+  "quads_reproduced": 29664
+ },
+ "node_correspondence_and_scale": {
+  "chord_mm_mean_over_aerofoil_rings": 56.1062,
+  "span_mm_aerofoil": 63.5175,
+  "midspan_chord_mm_mean_std_min_max": [
+   55.7918,
+   0.8922,
+   53.2598,
+   58.0545
+  ],
+  "span_mm_mean_std": [
+   63.5178,
+   0.0966
+  ],
+  "displacement_mm_mean_p99_max": [
+   0.4358,
+   1.3247,
+   2.23
+  ],
+  "displacement_pct_chord_mean_p99_max": [
+   0.7767,
+   2.361,
+   3.9745
+  ],
+  "node_rms_pct_chord_median_max": [
+   0.8731,
+   1.3917
+  ],
+  "node_rms_pct_span_median_max": [
+   0.7712,
+   1.2293
+  ],
+  "normal_share_of_sq_displacement": 0.2489,
+  "param_shift_cells_chordwise_median_max": [
+   0.0212,
+   0.0933
+  ],
+  "param_shift_cells_spanwise_median_max": [
+   0.0283,
+   0.1533
+  ],
+  "nearest_mean_node_is_self_frac": 0.2607
+ },
+ "operating_vs_geometry_val_r2": {
+  "Omega, P (linear)": {
+   "Massflow": 0.9492,
+   "Compression_ratio": 0.9514,
+   "Efficiency": 0.4546
+  },
+  "Omega, P (quadratic)": {
+   "Massflow": 0.9599,
+   "Compression_ratio": 0.9613,
+   "Efficiency": 0.5716
+  },
+  "Omega, P (cubic)": {
+   "Massflow": 0.9602,
+   "Compression_ratio": 0.9617,
+   "Efficiency": 0.5612
+  },
+  "geometry only (32 PCs)": {
+   "Massflow": -0.0186,
+   "Compression_ratio": -0.0049,
+   "Efficiency": 0.398
+  },
+  "Omega, P linear + 32 PCs": {
+   "Massflow": 0.9765,
+   "Compression_ratio": 0.9779,
+   "Efficiency": 0.8039
+  },
+  "Omega, P cubic + 32 PCs": {
+   "Massflow": 0.99,
+   "Compression_ratio": 0.9908,
+   "Efficiency": 0.9064
+  }
  }
 }

@@ -43,7 +43,7 @@ pip install -r requirements.txt
 
 ```bash
 python scripts/inspect_and_check.py   # inspect + structural checks -> reports/checks.json
-python -m src.data.rotor37            # -> data/processed/rotor37_train.npz, splits.json (~1.5 min)
+python -m src.data.rotor37            # -> data/processed/rotor37_train.npz, rotor37_grid.npz, splits.json (~1.5 min)
 jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
                                       # -> reports/figures/*.png, reports/eda_summary.json
 ```
@@ -51,7 +51,8 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
 ## Layout
 
 ```
-src/data/rotor37.py           loader: numpy + plaid (raw read only); load_train_npz needs numpy only
+src/data/rotor37.py           loader: numpy + plaid (raw read only); load_train_npz and
+                              structured_grid (133x216 O-grid + 13x97 tip cap) need numpy only
 scripts/inspect_and_check.py  Step 2/3 inspection and sanity checks
 notebooks/01_eda.ipynb        EDA figures and statistics
 reports/                      EDA.md, figures/, checks.json, eda_summary.json
