@@ -1,0 +1,173 @@
+{
+ "scalar_summary": {
+  "count": {
+   "Omega": 1000.0,
+   "P": 1000.0,
+   "Massflow": 1000.0,
+   "Compression_ratio": 1000.0,
+   "Efficiency": 1000.0
+  },
+  "mean": {
+   "Omega": 1710.0,
+   "P": 367750.0,
+   "Massflow": 19.508325,
+   "Compression_ratio": 1.983895,
+   "Efficiency": 0.870305
+  },
+  "std": {
+   "Omega": 51.987498,
+   "P": 5169.867906,
+   "Massflow": 0.631339,
+   "Compression_ratio": 0.064375,
+   "Efficiency": 0.008978
+  },
+  "min": {
+   "Omega": 1620.09,
+   "P": 358808.95,
+   "Massflow": 18.007777,
+   "Compression_ratio": 1.828482,
+   "Efficiency": 0.846362
+  },
+  "25%": {
+   "Omega": 1665.045,
+   "P": 363279.475,
+   "Massflow": 18.994554,
+   "Compression_ratio": 1.929513,
+   "Efficiency": 0.8641
+  },
+  "50%": {
+   "Omega": 1710.0,
+   "P": 367750.0,
+   "Massflow": 19.612136,
+   "Compression_ratio": 1.990636,
+   "Efficiency": 0.870545
+  },
+  "75%": {
+   "Omega": 1754.955,
+   "P": 372220.525,
+   "Massflow": 20.040226,
+   "Compression_ratio": 2.03721,
+   "Efficiency": 0.876975
+  },
+  "max": {
+   "Omega": 1799.91,
+   "P": 376691.05,
+   "Massflow": 20.843158,
+   "Compression_ratio": 2.116712,
+   "Efficiency": 0.891381
+  },
+  "skew": {
+   "Omega": 0.0,
+   "P": -0.0,
+   "Massflow": -0.353016,
+   "Compression_ratio": -0.180772,
+   "Efficiency": -0.135498
+  },
+  "excess_kurtosis": {
+   "Omega": -1.2,
+   "P": -1.2,
+   "Massflow": -0.945168,
+   "Compression_ratio": -1.061048,
+   "Efficiency": -0.47946
+  }
+ },
+ "geometry": {
+  "node_rms_displacement_mm": {
+   "min": 0.23030051689985093,
+   "median": 0.4898759567317046,
+   "max": 0.7808240987646038
+  },
+  "pca_components_needed": {
+   "0.9": 9,
+   "0.95": 13,
+   "0.99": 17,
+   "0.999": 25
+  },
+  "pca_first10_ev": [
+   0.41405,
+   0.12441,
+   0.08528,
+   0.06343,
+   0.05966,
+   0.05241,
+   0.04537,
+   0.03375,
+   0.02319,
+   0.01723
+  ],
+  "rigid_alignment_variance_share": 0.25294751030152784,
+  "rigid_rotation_deg_median_max": [
+   0.4074677730230104,
+   1.0427654026462736
+  ],
+  "pc_coef_excess_kurtosis": {
+   "PC1": -0.796,
+   "PC2": -0.376,
+   "PC3": -0.426,
+   "PC4": -0.524,
+   "PC5": -0.287,
+   "PC6": -0.084,
+   "PC7": -0.355,
+   "PC8": -0.312
+  }
+ },
+ "field_pca_components_needed": {
+  "Density": {
+   "90.0%": 9,
+   "99.0%": 38,
+   "99.9%": 110
+  },
+  "Pressure": {
+   "90.0%": 9,
+   "99.0%": 38,
+   "99.9%": 108
+  },
+  "Temperature": {
+   "90.0%": 1,
+   "99.0%": 12,
+   "99.9%": 103
+  }
+ },
+ "linear_baseline_val_r2": {
+  "Omega, P only": {
+   "Massflow": 0.9492,
+   "Compression_ratio": 0.9514,
+   "Efficiency": 0.4546
+  },
+  "Omega, P + 4 geometry PCs": {
+   "Massflow": 0.9534,
+   "Compression_ratio": 0.9558,
+   "Efficiency": 0.6472
+  },
+  "Omega, P + 8 geometry PCs": {
+   "Massflow": 0.9551,
+   "Compression_ratio": 0.9575,
+   "Efficiency": 0.6739
+  },
+  "Omega, P + 16 geometry PCs": {
+   "Massflow": 0.9644,
+   "Compression_ratio": 0.9655,
+   "Efficiency": 0.7475
+  },
+  "Omega, P + 32 geometry PCs": {
+   "Massflow": 0.9765,
+   "Compression_ratio": 0.9779,
+   "Efficiency": 0.8039
+  },
+  "Omega, P + 64 geometry PCs": {
+   "Massflow": 0.9753,
+   "Compression_ratio": 0.9766,
+   "Efficiency": 0.7982
+  }
+ },
+ "rendered_samples": [
+  900,
+  669,
+  849,
+  635
+ ],
+ "density_ideal_gas_R": {
+  "mean": 287.00000000189726,
+  "std": 1.2875693583752981e-05
+ }
+}

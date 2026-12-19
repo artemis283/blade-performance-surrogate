@@ -1,0 +1,100 @@
+{
+  "1_fields_per_node": true,
+  "2_fixed_topology": {
+    "node_count_min_mean_max": [
+      29773,
+      29773.0,
+      29773
+    ],
+    "element_count_unique": [
+      29664
+    ],
+    "element_types": [
+      "QUAD_4"
+    ],
+    "same_connectivity_all_samples": true
+  },
+  "3_nan_or_missing": {
+    "samples_with_nonfinite": [],
+    "train_scalar_sets": [
+      [
+        "Compression_ratio",
+        "Efficiency",
+        "Massflow",
+        "Omega",
+        "P"
+      ]
+    ],
+    "train_field_sets": [
+      [
+        "Density",
+        "NormalsX",
+        "NormalsY",
+        "NormalsZ",
+        "Pressure",
+        "Temperature"
+      ]
+    ]
+  },
+  "4_test_has_no_outputs": {
+    "test_scalar_sets": [
+      [
+        "Omega",
+        "P"
+      ]
+    ],
+    "test_field_sets": [
+      [
+        "NormalsX",
+        "NormalsY",
+        "NormalsZ"
+      ]
+    ],
+    "no_outputs": true
+  },
+  "5_nested": {
+    "pairs": [
+      "train_8 ⊂ train_16: True",
+      "train_16 ⊂ train_32: True",
+      "train_32 ⊂ train_64: True",
+      "train_64 ⊂ train_125: True",
+      "train_125 ⊂ train_250: True",
+      "train_250 ⊂ train_500: True",
+      "train_500 ⊂ train_1000: True"
+    ],
+    "all_nested": true,
+    "test_disjoint_from_train": true,
+    "split_sizes": {
+      "test": 200,
+      "train_8": 8,
+      "train_16": 16,
+      "train_32": 32,
+      "train_64": 64,
+      "train_125": 125,
+      "train_250": 250,
+      "train_500": 500,
+      "train_1000": 1000
+    }
+  },
+  "6_counts": {
+    "input_scalars": [
+      "Omega",
+      "P"
+    ],
+    "output_scalars": [
+      "Massflow",
+      "Compression_ratio",
+      "Efficiency"
+    ],
+    "input_fields": [
+      "NormalsX",
+      "NormalsY",
+      "NormalsZ"
+    ],
+    "output_fields": [
+      "Density",
+      "Pressure",
+      "Temperature"
+    ]
+  }
+}
