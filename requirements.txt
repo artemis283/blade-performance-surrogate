@@ -11,9 +11,18 @@ numpy==2.4.6
 pyplaid==0.1.15   # PLAID 0.1.x API (plaid.containers.dataset); plaid>=1.0 changed the API
 pyCGNS==6.3.5     # CGNS reader used by plaid
 
-# --- EDA only ---
+# --- models (src/models, src/eval): numpy + scikit-learn + PyTorch only ---
+scikit-learn==1.9.1  # ridge, GP; also a hard dependency of pyplaid 0.1.15
+scipy==1.17.1        # via scikit-learn (GP optimiser)
+joblib==1.6.0        # via scikit-learn (parallel GP restarts)
+torch==2.16.0        # MLP baseline; CPU build is enough
+
+# --- experiment tracking and tests ---
+mlflow==3.18.2       # local SQLite store in mlruns/
+pytest==9.2.0
+
+# --- EDA / plots ---
 pandas==3.1.2
 matplotlib==3.11.2
 pyvista==0.49.3
-scikit-learn==1.9.1  # hard dependency of pyplaid 0.1.15 (pinned here for reproducibility)
 jupyter==1.1.1

@@ -140,6 +140,23 @@ def stage_tune(D: Rotor37Data):
     (RESULTS / "tuning.json").write_text(json.dumps(out, indent=1, default=float))
 
 
+def stage_tune_gp(D: Rotor37Data):
+    """Re-fit only the GP on train -> val (e.g. after changing restarts); updates tuning.json."""
+    train, val = D.subset(D.ids("train")), D.subset(D.ids("val"))
+    s, pred, m, t = fit_and_score("mmgp_gp", GPRegressor(n_restarts=GP_RESTARTS), train, val)
+    m.update(gp_calibration(pred, val, s))
+    log_run(experiment="rotor37-baselines-tuning", model_name="mmgp_gp", params=model_params(s), metrics=m,
+            train_size=len(train["ids"]), split="train->val", train_time_s=t,
+            artifacts={"kernels.json": s.regressor.kernels, "lml.json": s.regressor.lml})
+    path = RESULTS / "tuning.json"
+    out = json.loads(path.read_text())
+    if "mmgp_gp_restarts_full_bounds" not in out:
+        out["mmgp_gp_restarts_full_bounds"] = out.get("mmgp_gp")
+    out["mmgp_gp"] = {"val": m, "time": t, "kernels": s.regressor.kernels, "lml": s.regressor.lml}
+    path.write_text(json.dumps(out, indent=1, default=float))
+    print("gp", round(m["total_error"], 5), f"{t:.0f}s", {g: [round(x) for x in v] for g, v in s.regressor.lml.items()})
+
+
 def configured(name, tuned, seed=0, fixed_epochs=True):
     if name == "mean":
         return MeanRegressor(), True
@@ -225,13 +242,15 @@ def stage_curves(D: Rotor37Data, models):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["tune", "main", "curves"], required=True)
+    ap.add_argument("--stage", choices=["tune", "tune_gp", "main", "curves"], required=True)
     ap.add_argument("--models", nargs="+", default=["mean", "op_cubic_ridge", "pca_ridge", "pca_mlp", "mmgp_gp"])
     args = ap.parse_args()
     RESULTS.mkdir(parents=True, exist_ok=True)
     D = Rotor37Data()
     if args.stage == "tune":
         stage_tune(D)
+    elif args.stage == "tune_gp":
+        stage_tune_gp(D)
     elif args.stage == "main":
         stage_main(D, args.models)
     else:

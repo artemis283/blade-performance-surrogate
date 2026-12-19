@@ -283,8 +283,17 @@ class GPRegressor:
 
         kernel = GPRegressor._kernel(Xs.shape[1])
         if start > 0:
-            b = kernel.bounds
-            kernel = kernel.clone_with_theta(np.random.default_rng([seed, start]).uniform(b[:, 0], b[:, 1]))
+            # Random starts in a plausible region (inputs and targets are standardised).
+            # Drawing from the full bounds sends every start to the trivial
+            # "all noise" optimum (observed on Rotor37: 10/10 restarts wasted).
+            rng = np.random.default_rng([seed, start])
+            d = Xs.shape[1]
+            theta = np.log(np.concatenate([
+                [rng.uniform(0.3, 3.0)],                # constant (variance)
+                np.exp(rng.uniform(np.log(0.5), np.log(50.0), d)),  # lengthscales
+                [np.exp(rng.uniform(np.log(1e-6), np.log(1e-2)))],  # noise
+            ]))
+            kernel = kernel.clone_with_theta(theta)
         t0 = time.perf_counter()
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", ConvergenceWarning)

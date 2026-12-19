@@ -1,0 +1,374 @@
+{
+ "op_cubic_ridge": {
+  "alphas": {
+   "Massflow": 0.0001,
+   "Compression_ratio": 0.0001,
+   "Efficiency": 10.0,
+   "Pressure": 1.0,
+   "Temperature": 0.0001
+  },
+  "val": {
+   "rrmse_Density": 0.015704380151466673,
+   "rrmse_Pressure": 0.015432478067279985,
+   "rrmse_Temperature": 0.0025456600227632795,
+   "rrmse_Massflow": 0.006401553823528693,
+   "r2_Massflow": 0.9601994897922481,
+   "pct_rmse_range_Massflow": 5.234868358559481,
+   "rrmse_Compression_ratio": 0.006325154164928746,
+   "r2_Compression_ratio": 0.9617163007909257,
+   "pct_rmse_range_Compression_ratio": 4.544410945628539,
+   "rrmse_Efficiency": 0.007492699370991282,
+   "r2_Efficiency": 0.5614566780400079,
+   "pct_rmse_range_Efficiency": 15.222970458112124,
+   "total_error": 0.008983654266826444
+  }
+ },
+ "pca_ridge": {
+  "alphas": {
+   "Massflow": 10.0,
+   "Compression_ratio": 10.0,
+   "Efficiency": 0.0001,
+   "Pressure": 1.0,
+   "Temperature": 0.0001
+  },
+  "val": {
+   "rrmse_Density": 0.009228432635171115,
+   "rrmse_Pressure": 0.00904498330530324,
+   "rrmse_Temperature": 0.0015710132175731353,
+   "rrmse_Massflow": 0.004813892256717593,
+   "r2_Massflow": 0.9770357804249553,
+   "pct_rmse_range_Massflow": 3.976374596761109,
+   "rrmse_Compression_ratio": 0.004708129890576793,
+   "r2_Compression_ratio": 0.9783355487556691,
+   "pct_rmse_range_Compression_ratio": 3.4185701485764803,
+   "rrmse_Efficiency": 0.005031877922923989,
+   "r2_Efficiency": 0.8038610235487744,
+   "pct_rmse_range_Efficiency": 10.180640593816161,
+   "total_error": 0.005733054871377645
+  }
+ },
+ "pca_mlp": {
+  "cfg": {
+   "hidden": 128,
+   "depth": 2,
+   "weight_decay": 0.01
+  },
+  "best_epoch": 59,
+  "val": {
+   "rrmse_Density": 0.007798946908236452,
+   "rrmse_Pressure": 0.007652741982705445,
+   "rrmse_Temperature": 0.0020901008306941065,
+   "rrmse_Massflow": 0.00473968534095336,
+   "r2_Massflow": 0.9781960699649941,
+   "pct_rmse_range_Massflow": 3.874617495294173,
+   "rrmse_Compression_ratio": 0.005373693712401657,
+   "r2_Compression_ratio": 0.9721934595737552,
+   "pct_rmse_range_Compression_ratio": 3.8729699654574468,
+   "rrmse_Efficiency": 0.002845675497970388,
+   "r2_Efficiency": 0.9372275041413941,
+   "pct_rmse_range_Efficiency": 5.759408087559267,
+   "total_error": 0.005083474045493568
+  },
+  "time": 3.963125666952692,
+  "grid": [
+   {
+    "cfg": {
+     "hidden": 128,
+     "depth": 2,
+     "weight_decay": 0.0001
+    },
+    "best_epoch": 59,
+    "val": {
+     "rrmse_Density": 0.007809995584229235,
+     "rrmse_Pressure": 0.0076633159390011776,
+     "rrmse_Temperature": 0.002094421854505178,
+     "rrmse_Massflow": 0.0047532450663345955,
+     "r2_Massflow": 0.9780718202111263,
+     "pct_rmse_range_Massflow": 3.885641571524551,
+     "rrmse_Compression_ratio": 0.0053860824997708934,
+     "r2_Compression_ratio": 0.9720655829389295,
+     "pct_rmse_range_Compression_ratio": 3.881865251622903,
+     "rrmse_Efficiency": 0.0028509929300436945,
+     "r2_Efficiency": 0.9369933686488073,
+     "pct_rmse_range_Efficiency": 5.77013911508338,
+     "total_error": 0.005093008978980796
+    },
+    "time": 4.306591000000481
+   },
+   {
+    "cfg": {
+     "hidden": 128,
+     "depth": 2,
+     "weight_decay": 0.01
+    },
+    "best_epoch": 59,
+    "val": {
+     "rrmse_Density": 0.007798946908236452,
+     "rrmse_Pressure": 0.007652741982705445,
+     "rrmse_Temperature": 0.0020901008306941065,
+     "rrmse_Massflow": 0.00473968534095336,
+     "r2_Massflow": 0.9781960699649941,
+     "pct_rmse_range_Massflow": 3.874617495294173,
+     "rrmse_Compression_ratio": 0.005373693712401657,
+     "r2_Compression_ratio": 0.9721934595737552,
+     "pct_rmse_range_Compression_ratio": 3.8729699654574468,
+     "rrmse_Efficiency": 0.002845675497970388,
+     "r2_Efficiency": 0.9372275041413941,
+     "pct_rmse_range_Efficiency": 5.759408087559267,
+     "total_error": 0.005083474045493568
+    },
+    "time": 3.963125666952692
+   },
+   {
+    "cfg": {
+     "hidden": 128,
+     "depth": 3,
+     "weight_decay": 0.0001
+    },
+    "best_epoch": 61,
+    "val": {
+     "rrmse_Density": 0.007509516068611257,
+     "rrmse_Pressure": 0.007397284175044753,
+     "rrmse_Temperature": 0.002352543615570509,
+     "rrmse_Massflow": 0.005203904825655088,
+     "r2_Massflow": 0.973856193526973,
+     "pct_rmse_range_Massflow": 4.242734497411099,
+     "rrmse_Compression_ratio": 0.006703657208929039,
+     "r2_Compression_ratio": 0.9574245434804383,
+     "pct_rmse_range_Compression_ratio": 4.7923696181549404,
+     "rrmse_Efficiency": 0.0029878901089544726,
+     "r2_Efficiency": 0.9307048686734306,
+     "pct_rmse_range_Efficiency": 6.051241904501582,
+     "total_error": 0.00535913266712752
+    },
+    "time": 5.019952124974225
+   },
+   {
+    "cfg": {
+     "hidden": 128,
+     "depth": 3,
+     "weight_decay": 0.01
+    },
+    "best_epoch": 61,
+    "val": {
+     "rrmse_Density": 0.007496457680902462,
+     "rrmse_Pressure": 0.007384410817328923,
+     "rrmse_Temperature": 0.002346469628899324,
+     "rrmse_Massflow": 0.005186197270687553,
+     "r2_Massflow": 0.9740378645597989,
+     "pct_rmse_range_Massflow": 4.227967603083815,
+     "rrmse_Compression_ratio": 0.006684282489648297,
+     "r2_Compression_ratio": 0.9576664958705531,
+     "pct_rmse_range_Compression_ratio": 4.778732919399862,
+     "rrmse_Efficiency": 0.0029830962031919986,
+     "r2_Efficiency": 0.9309262899808188,
+     "pct_rmse_range_Efficiency": 6.0415662900765845,
+     "total_error": 0.00534681901510976
+    },
+    "time": 4.631056415964849
+   },
+   {
+    "cfg": {
+     "hidden": 256,
+     "depth": 2,
+     "weight_decay": 0.0001
+    },
+    "best_epoch": 28,
+    "val": {
+     "rrmse_Density": 0.007948077427874647,
+     "rrmse_Pressure": 0.007756047215254611,
+     "rrmse_Temperature": 0.002080429301670356,
+     "rrmse_Massflow": 0.005369923793985746,
+     "r2_Massflow": 0.9719092536468804,
+     "pct_rmse_range_Massflow": 4.39787705620686,
+     "rrmse_Compression_ratio": 0.005429821316069494,
+     "r2_Compression_ratio": 0.9719060193361264,
+     "pct_rmse_range_Compression_ratio": 3.8929362254557143,
+     "rrmse_Efficiency": 0.0029921297363557716,
+     "r2_Efficiency": 0.9302397808604802,
+     "pct_rmse_range_Efficiency": 6.071514990867474,
+     "total_error": 0.005262738131868438
+    },
+    "time": 5.691847249981947
+   },
+   {
+    "cfg": {
+     "hidden": 256,
+     "depth": 2,
+     "weight_decay": 0.01
+    },
+    "best_epoch": 28,
+    "val": {
+     "rrmse_Density": 0.007940778981640645,
+     "rrmse_Pressure": 0.007749170337583495,
+     "rrmse_Temperature": 0.002077056853301696,
+     "rrmse_Massflow": 0.0053575336995642375,
+     "r2_Massflow": 0.9720396228466048,
+     "pct_rmse_range_Massflow": 4.387659910671504,
+     "rrmse_Compression_ratio": 0.005418628928146251,
+     "r2_Compression_ratio": 0.9720225520172681,
+     "pct_rmse_range_Compression_ratio": 3.88485396551598,
+     "rrmse_Efficiency": 0.0029885339037476802,
+     "r2_Efficiency": 0.9304066133168805,
+     "pct_rmse_range_Efficiency": 6.064250592160236,
+     "total_error": 0.005255283783997334
+    },
+    "time": 5.364549833990168
+   },
+   {
+    "cfg": {
+     "hidden": 256,
+     "depth": 3,
+     "weight_decay": 0.0001
+    },
+    "best_epoch": 25,
+    "val": {
+     "rrmse_Density": 0.0075344600703894996,
+     "rrmse_Pressure": 0.007372511311363761,
+     "rrmse_Temperature": 0.0021644806077443313,
+     "rrmse_Massflow": 0.006194275033222073,
+     "r2_Massflow": 0.9623201275736617,
+     "pct_rmse_range_Massflow": 5.093498200960315,
+     "rrmse_Compression_ratio": 0.006284131317459715,
+     "r2_Compression_ratio": 0.9623816994043147,
+     "pct_rmse_range_Compression_ratio": 4.504745247157527,
+     "rrmse_Efficiency": 0.0029313937129497435,
+     "r2_Efficiency": 0.933428419473054,
+     "pct_rmse_range_Efficiency": 5.931131972578954,
+     "total_error": 0.005413542008854855
+    },
+    "time": 7.703526958997827
+   },
+   {
+    "cfg": {
+     "hidden": 256,
+     "depth": 3,
+     "weight_decay": 0.01
+    },
+    "best_epoch": 25,
+    "val": {
+     "rrmse_Density": 0.007526962271053352,
+     "rrmse_Pressure": 0.0073655248885058575,
+     "rrmse_Temperature": 0.0021605258145470595,
+     "rrmse_Massflow": 0.0061844625259062,
+     "r2_Massflow": 0.962438501283036,
+     "pct_rmse_range_Massflow": 5.085491133488813,
+     "rrmse_Compression_ratio": 0.006273189390230654,
+     "r2_Compression_ratio": 0.9625107715218237,
+     "pct_rmse_range_Compression_ratio": 4.497010493086646,
+     "rrmse_Efficiency": 0.002928027407871659,
+     "r2_Efficiency": 0.9335813228800905,
+     "pct_rmse_range_Efficiency": 5.924316664752167,
+     "total_error": 0.005406448716352464
+    },
+    "time": 7.339667332998943
+   }
+  ]
+ },
+ "mmgp_gp": {
+  "val": {
+   "rrmse_Density": 0.0045435289641186545,
+   "rrmse_Pressure": 0.004526705786713734,
+   "rrmse_Temperature": 0.0010167046591919885,
+   "rrmse_Massflow": 0.0007790527997523794,
+   "r2_Massflow": 0.9994022308139588,
+   "pct_rmse_range_Massflow": 0.6415465994485324,
+   "rrmse_Compression_ratio": 0.0007724816250928438,
+   "r2_Compression_ratio": 0.9994188648799182,
+   "pct_rmse_range_Compression_ratio": 0.5598983796276918,
+   "rrmse_Efficiency": 0.0009612016160615689,
+   "r2_Efficiency": 0.9928166830178878,
+   "pct_rmse_range_Efficiency": 1.9482992760744857,
+   "total_error": 0.0020999459084885285,
+   "cov95_Massflow": 0.96,
+   "cov68_Massflow": 0.68,
+   "cov95_Compression_ratio": 0.9533333333333334,
+   "cov68_Compression_ratio": 0.6866666666666666,
+   "cov95_Efficiency": 0.94,
+   "cov68_Efficiency": 0.68,
+   "cov95_Pressure_pca_coefs": 0.9385416666666667,
+   "cov95_Pressure_nodes": 0.9669261859178898,
+   "cov95_Temperature_pca_coefs": 0.9477083333333334,
+   "cov95_Temperature_nodes": 0.9350740603902865
+  },
+  "time": 566.6368404999957,
+  "kernels": {
+   "Pressure": "4.18**2 * Matern(length_scale=[25.8, 61.2, 38.5, 21.5, 42.2, 45.9, 60.5, 97, 75.6, 40.9, 69.1, 122, 28.6, 30.4, 37.5, 39.8, 71, 66.4, 50.5, 22.3, 106, 114, 112, 151, 145, 61, 89.6, 532, 746, 151, 100, 252, 3.5, 9.78], nu=2.5) + WhiteKernel(noise_level=0.0178)",
+   "Temperature": "1.53**2 * Matern(length_scale=[17.5, 80.5, 30.8, 25.8, 45.6, 52.5, 49.1, 147, 74.1, 37.5, 44.7, 165, 14.6, 16.1, 60, 38, 92.6, 103, 67.5, 32.3, 122, 113, 101, 184, 104, 81.2, 108, 677, 1.77e+04, 179, 85.9, 224, 3.79, 11], nu=2.5) + WhiteKernel(noise_level=0.00326)",
+   "Massflow": "2.21**2 * Matern(length_scale=[71.8, 66.4, 84.6, 31.1, 53.9, 89.6, 122, 142, 75.6, 55.5, 73.9, 122, 56.8, 57.5, 69.4, 62.5, 75.2, 79, 56.5, 25.9, 133, 127, 149, 286, 100, 79.5, 95.5, 788, 2.9e+03, 657, 1.59e+03, 1e+05, 5.38, 18.1], nu=2.5) + WhiteKernel(noise_level=0.000117)",
+   "Compression_ratio": "2.27**2 * Matern(length_scale=[71.3, 66.6, 89, 32.7, 55.8, 96, 132, 150, 78.4, 58.9, 75.4, 122, 60.3, 61.3, 71.7, 64.5, 77.4, 82.9, 57.9, 26.6, 140, 129, 153, 280, 108, 79.8, 99.1, 849, 3.01e+03, 629, 1.46e+03, 1e+05, 5.54, 18.6], nu=2.5) + WhiteKernel(noise_level=0.000127)",
+   "Efficiency": "4.61**2 * Matern(length_scale=[43, 59.2, 67.1, 25.9, 46.3, 64.1, 117, 98.7, 73.6, 42.5, 58.3, 79.7, 63.5, 77.6, 51.1, 48.3, 52.8, 56.8, 39.9, 19.3, 90.6, 98.1, 93.8, 444, 82, 52.9, 73.7, 742, 1.47e+03, 337, 878, 1e+05, 4.54, 15.6], nu=2.5) + WhiteKernel(noise_level=0.00281)"
+  },
+  "lml": {
+   "Pressure": [
+    1607.357612384375,
+    -63568.44628756932,
+    -63568.44628757012,
+    -63568.44628895316,
+    -58454.979252655234,
+    -63568.44628759219,
+    -63568.44628756933,
+    1597.8779577157284,
+    -63568.445719399686,
+    -63568.44628756935,
+    -63568.4462875696
+   ],
+   "Temperature": [
+    41912.033374748455,
+    -63568.44628756935,
+    -63568.446287572166,
+    -63568.44628962624,
+    -63319.08660205268,
+    -63568.44628766164,
+    -63568.44628756932,
+    41905.06458081206,
+    -63568.44554000724,
+    -63568.44628756934,
+    -63568.4462875696
+   ],
+   "Massflow": [
+    1310.5316107031185,
+    -993.2569732432711,
+    -993.2569732432942,
+    -993.2569732715945,
+    -992.3893888321787,
+    -993.256973244416,
+    -993.2569732432709,
+    1286.418373386728,
+    -993.2569649722227,
+    -993.2569732432707,
+    -993.256973243271
+   ],
+   "Compression_ratio": [
+    1324.6034920422676,
+    -993.2569732432712,
+    -993.256973243324,
+    -993.2569732784432,
+    -993.256974138069,
+    -993.2569732450909,
+    -993.256973243271,
+    1324.603459891723,
+    -993.256967906307,
+    -993.256973243271,
+    -993.2569732432709
+   ],
+   "Efficiency": [
+    418.0595461554343,
+    -993.256973243271,
+    -993.2569732433042,
+    -993.2569732483321,
+    -943.6978112805042,
+    -993.2569732445081,
+    -993.2569732432709,
+    -993.2554132987464,
+    -993.2569700071422,
+    -993.2569732432707,
+    -993.2569732432707
+   ]
+  }
+ },
+ "pca_floor_val": {
+  "rrmse_Pressure": 0.0015144498824090705,
+  "rrmse_Temperature": 0.0005395646113819679
+ }
+}
