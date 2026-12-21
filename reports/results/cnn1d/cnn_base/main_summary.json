@@ -1,0 +1,57 @@
+{
+ "train+val": {
+  "rrmse_Massflow": {
+   "mean": 0.004293092275871586,
+   "std": 0.003454204561174014,
+   "n_seeds": 5
+  },
+  "r2_Massflow": {
+   "mean": 0.970151987323988,
+   "std": 0.0463094572078388,
+   "n_seeds": 5
+  },
+  "pct_rmse_range_Massflow": {
+   "mean": 3.140735204476494,
+   "std": 2.5266358291228515,
+   "n_seeds": 5
+  },
+  "rrmse_Compression_ratio": {
+   "mean": 0.004062333117742647,
+   "std": 0.0032533232539528043,
+   "n_seeds": 5
+  },
+  "r2_Compression_ratio": {
+   "mean": 0.9734920157134483,
+   "std": 0.041049063907802164,
+   "n_seeds": 5
+  },
+  "pct_rmse_range_Compression_ratio": {
+   "mean": 3.1758720428675877,
+   "std": 2.541607229356207,
+   "n_seeds": 5
+  },
+  "rrmse_Efficiency": {
+   "mean": 0.0035651104421218225,
+   "std": 0.001377734197693262,
+   "n_seeds": 5
+  },
+  "r2_Efficiency": {
+   "mean": 0.8595429577927899,
+   "std": 0.1027054758290901,
+   "n_seeds": 5
+  },
+  "pct_rmse_range_Efficiency": {
+   "mean": 7.067176028023371,
+   "std": 2.7261385896309394,
+   "n_seeds": 5
+  },
+  "scalar_mean_rrmse": {
+   "mean": 0.0039735119452453515,
+   "std": 0.002629356002610658,
+   "n_seeds": 5
+  },
+  "train_time_s": {
+   "mean": 201.33509394342545
+  }
+ }
+}
