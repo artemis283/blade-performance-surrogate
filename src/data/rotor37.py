@@ -304,6 +304,39 @@ def make_splits(
     }
 
 
+def save_test_inputs_npz(raw_dir: str | Path, out_path: str | Path, ref_connectivity: np.ndarray | None = None) -> dict:
+    """Load INPUTS ONLY of the official 'test' split (outputs are hidden) and save a .npz.
+
+    Keys: points (n, N, 3) float32, normals (n, N, 3) float32, input_scalars (n, 2)
+    [Omega, P], sample_ids (n,) in problem-definition order, connectivity (E, 4).
+    Raises if any test sample unexpectedly contains an output, or if the
+    topology differs from `ref_connectivity` (the training mesh).
+    """
+    prob = read_problem(raw_dir)
+    ids = prob["splits"]["test"]
+    in_names = list(prob["input_scalars"])
+    out_names = set(prob["output_scalars"]) | set(prob["output_fields"])
+    pts, nrm, inp, conn = [], [], [], None
+    for sid, sample in iter_samples(raw_dir, ids):
+        a = sample_to_arrays(sample)
+        present = (set(a["fields"]) | set(a["scalars"])) & out_names
+        if present:
+            raise ValueError(f"test sample {sid} unexpectedly has outputs {present}")
+        conn = a["connectivity"] if conn is None else conn
+        if not np.array_equal(a["connectivity"], conn if ref_connectivity is None else ref_connectivity):
+            raise ValueError(f"test sample {sid}: topology differs from the training mesh")
+        pts.append(a["points"].astype(np.float32))
+        nrm.append(np.stack([a["fields"][k] for k in NORMAL_NAMES], -1).astype(np.float32))
+        inp.append([a["scalars"][k] for k in in_names])
+    out = {
+        "points": np.stack(pts), "normals": np.stack(nrm), "input_scalars": np.asarray(inp, np.float64),
+        "sample_ids": np.asarray(ids, np.int64), "connectivity": np.asarray(conn, np.int32),
+        "input_scalar_names": np.asarray(in_names),
+    }
+    np.savez(out_path, **out)
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--raw", default="data/raw")

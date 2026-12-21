@@ -11,3 +11,5 @@ __pycache__/
 references/
 mlruns/
 mlartifacts/
+models/
+submissions/
