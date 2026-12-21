@@ -171,7 +171,7 @@ def configured(name, tuned, seed=0, fixed_epochs=True):
     raise KeyError(name)
 
 
-def stage_main(D: Rotor37Data, models):
+def stage_main(D: Rotor37Data, models, tag: str = ""):
     tuned = json.loads((RESULTS / "tuning.json").read_text())
     train, test = D.subset(D.ids("train+val")), D.subset(D.ids("heldout"))
     exp, split = "rotor37-baselines-main", "train+val->heldout"
@@ -186,10 +186,10 @@ def stage_main(D: Rotor37Data, models):
             extra = {}
             if name == "mmgp_gp":
                 m.update(gp_calibration(pred, test, s))
-                save_gp_predictions(PRED_DIR / "mmgp_gp_heldout.npz", pred, test)
+                save_gp_predictions(PRED_DIR / f"mmgp_gp{tag}_heldout.npz", pred, test)
                 extra = {"kernels.json": s.regressor.kernels, "lml.json": s.regressor.lml}
             log_run(experiment=exp, model_name=name, params=model_params(s), metrics=m, train_size=len(train["ids"]),
-                    split=split, train_time_s=t, artifacts=extra, run_name=f"{name}-seed{seed}")
+                    split=split, train_time_s=t, artifacts=extra, run_name=f"{name}{tag}-seed{seed}")
             runs.append({"seed": seed, "metrics": m, "train_time_s": t})
             print(name, seed, round(m["total_error"], 6), f"{t:.0f}s")
         keys = runs[0]["metrics"].keys()
@@ -199,7 +199,7 @@ def stage_main(D: Rotor37Data, models):
             log_run(experiment=exp, model_name=name, params={**model_params(s), "seeds": str(seeds), "aggregate": "mean"},
                     metrics={k: v["mean"] for k, v in agg.items() if k != "train_time_s"} | {f"{k}_std": v["std"] for k, v in agg.items() if k != "train_time_s"},
                     train_size=len(train["ids"]), split=split, train_time_s=agg["train_time_s"]["mean"], run_name=f"{name}-mean-over-seeds")
-        out[name] = {"runs": runs, "aggregate": agg, "n_seeds": len(runs)}
+        out[name + tag] = {"runs": runs, "aggregate": agg, "n_seeds": len(runs)}
         path.write_text(json.dumps(out, indent=1, default=float))
 
 
@@ -241,10 +241,15 @@ def stage_curves(D: Rotor37Data, models):
 
 
 def main():
+    global GP_RESTARTS
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["tune", "tune_gp", "main", "curves"], required=True)
     ap.add_argument("--models", nargs="+", default=["mean", "op_cubic_ridge", "pca_ridge", "pca_mlp", "mmgp_gp"])
+    ap.add_argument("--gp-restarts", type=int, default=None, help=f"override GP random restarts (default {GP_RESTARTS})")
+    ap.add_argument("--tag", default="", help="suffix for result keys / run names / prediction files (main stage)")
     args = ap.parse_args()
+    if args.gp_restarts is not None:
+        GP_RESTARTS = args.gp_restarts
     RESULTS.mkdir(parents=True, exist_ok=True)
     D = Rotor37Data()
     if args.stage == "tune":
@@ -252,7 +257,7 @@ def main():
     elif args.stage == "tune_gp":
         stage_tune_gp(D)
     elif args.stage == "main":
-        stage_main(D, args.models)
+        stage_main(D, args.models, args.tag)
     else:
         stage_curves(D, args.models)
 
