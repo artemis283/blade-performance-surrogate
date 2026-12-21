@@ -534,5 +534,137 @@
    }
   },
   "n_seeds": 1
+ },
+ "mmgp_gp_r3": {
+  "runs": [
+   {
+    "seed": 0,
+    "metrics": {
+     "rrmse_Density": 0.004480377090745902,
+     "rrmse_Pressure": 0.0044620769036732314,
+     "rrmse_Temperature": 0.0010015197687326717,
+     "rrmse_Massflow": 0.0007686035312722886,
+     "r2_Massflow": 0.9994188076333018,
+     "pct_rmse_range_Massflow": 0.5624755067242533,
+     "rrmse_Compression_ratio": 0.0007561348632897901,
+     "r2_Compression_ratio": 0.9994383928318582,
+     "pct_rmse_range_Compression_ratio": 0.5920706970160186,
+     "rrmse_Efficiency": 0.0009299379005151617,
+     "r2_Efficiency": 0.9916237535018847,
+     "pct_rmse_range_Efficiency": 1.8497846005132923,
+     "total_error": 0.0020664416763715074,
+     "cov95_Massflow": 0.9466666666666667,
+     "cov68_Massflow": 0.62,
+     "cov95_Compression_ratio": 0.9466666666666667,
+     "cov68_Compression_ratio": 0.6533333333333333,
+     "cov95_Efficiency": 0.9533333333333334,
+     "cov68_Efficiency": 0.6333333333333333,
+     "cov95_Pressure_pca_coefs": 0.9384375,
+     "cov95_Pressure_nodes": 0.9679707565019761,
+     "cov95_Temperature_pca_coefs": 0.948125,
+     "cov95_Temperature_nodes": 0.9355756334038671
+    },
+    "train_time_s": 692.8729152500164
+   }
+  ],
+  "aggregate": {
+   "rrmse_Density": {
+    "mean": 0.004480377090745902,
+    "std": 0.0
+   },
+   "rrmse_Pressure": {
+    "mean": 0.0044620769036732314,
+    "std": 0.0
+   },
+   "rrmse_Temperature": {
+    "mean": 0.0010015197687326717,
+    "std": 0.0
+   },
+   "rrmse_Massflow": {
+    "mean": 0.0007686035312722886,
+    "std": 0.0
+   },
+   "r2_Massflow": {
+    "mean": 0.9994188076333018,
+    "std": 0.0
+   },
+   "pct_rmse_range_Massflow": {
+    "mean": 0.5624755067242533,
+    "std": 0.0
+   },
+   "rrmse_Compression_ratio": {
+    "mean": 0.0007561348632897901,
+    "std": 0.0
+   },
+   "r2_Compression_ratio": {
+    "mean": 0.9994383928318582,
+    "std": 0.0
+   },
+   "pct_rmse_range_Compression_ratio": {
+    "mean": 0.5920706970160186,
+    "std": 0.0
+   },
+   "rrmse_Efficiency": {
+    "mean": 0.0009299379005151617,
+    "std": 0.0
+   },
+   "r2_Efficiency": {
+    "mean": 0.9916237535018847,
+    "std": 0.0
+   },
+   "pct_rmse_range_Efficiency": {
+    "mean": 1.8497846005132923,
+    "std": 0.0
+   },
+   "total_error": {
+    "mean": 0.0020664416763715074,
+    "std": 0.0
+   },
+   "cov95_Massflow": {
+    "mean": 0.9466666666666667,
+    "std": 0.0
+   },
+   "cov68_Massflow": {
+    "mean": 0.62,
+    "std": 0.0
+   },
+   "cov95_Compression_ratio": {
+    "mean": 0.9466666666666667,
+    "std": 0.0
+   },
+   "cov68_Compression_ratio": {
+    "mean": 0.6533333333333333,
+    "std": 0.0
+   },
+   "cov95_Efficiency": {
+    "mean": 0.9533333333333334,
+    "std": 0.0
+   },
+   "cov68_Efficiency": {
+    "mean": 0.6333333333333333,
+    "std": 0.0
+   },
+   "cov95_Pressure_pca_coefs": {
+    "mean": 0.9384375,
+    "std": 0.0
+   },
+   "cov95_Pressure_nodes": {
+    "mean": 0.9679707565019761,
+    "std": 0.0
+   },
+   "cov95_Temperature_pca_coefs": {
+    "mean": 0.948125,
+    "std": 0.0
+   },
+   "cov95_Temperature_nodes": {
+    "mean": 0.9355756334038671,
+    "std": 0.0
+   },
+   "train_time_s": {
+    "mean": 692.8729152500164,
+    "std": 0.0
+   }
+  },
+  "n_seeds": 1
  }
 }

@@ -1,0 +1,122 @@
+{
+ "model": "gp_v1",
+ "git_commit_model": "a339b569d4275a9ab3e6d6f6e5b3d897e13018e6",
+ "sample_ids": "1000..1199 ascending (= problem.get_split('test'))",
+ "n_samples": 200,
+ "keys": [
+  "Compression_ratio",
+  "Density",
+  "Efficiency",
+  "Massflow",
+  "Pressure",
+  "Temperature"
+ ],
+ "field_length": 29773,
+ "all_finite": true,
+ "density_max_rel_deviation_from_P_over_287T": 0.0,
+ "inputs": {
+  "Omega": {
+   "train_min": 1620.09,
+   "train_max": 1799.91,
+   "test_min": 1620.45,
+   "test_max": 1799.55,
+   "test_inside_train_range": true
+  },
+  "P": {
+   "train_min": 358808.95,
+   "train_max": 376691.05,
+   "test_min": 358844.75,
+   "test_max": 376655.25,
+   "test_inside_train_range": true
+  }
+ },
+ "geometry_pcs": {
+  "max_abs_z_test": 3.988815613372309,
+  "max_abs_z_train": 3.9432617827915855,
+  "test_inside_train_range_all_pcs": 0.998125
+ },
+ "scalars": {
+  "Massflow": {
+   "train_min": 18.007777,
+   "train_max": 20.843158,
+   "pred_min": 18.14314714188564,
+   "pred_max": 20.510572747564957,
+   "frac_inside_train_range": 1.0,
+   "train_mean": 19.508324834,
+   "pred_mean": 19.503115819549873,
+   "train_std": 0.6310236554817326,
+   "pred_std": 0.6388679949933468,
+   "mean_pred_sigma": 0.013236851738288981
+  },
+  "Compression_ratio": {
+   "train_min": 1.828482,
+   "train_max": 2.116712,
+   "pred_min": 1.8541737538309828,
+   "pred_max": 2.1005850599503066,
+   "frac_inside_train_range": 1.0,
+   "train_mean": 1.983895489,
+   "pred_mean": 1.9833108611907158,
+   "train_std": 0.06434279660409453,
+   "pred_std": 0.06297981280031904,
+   "mean_pred_sigma": 0.0013419551794322286
+  },
+  "Efficiency": {
+   "train_min": 0.846362,
+   "train_max": 0.891381,
+   "pred_min": 0.8483937289395949,
+   "pred_max": 0.8928096364855106,
+   "frac_inside_train_range": 0.99,
+   "train_mean": 0.870305314,
+   "pred_mean": 0.8700816077870519,
+   "train_std": 0.008973595749051991,
+   "pred_std": 0.009465366031358665,
+   "mean_pred_sigma": 0.0007306554236052262
+  }
+ },
+ "fields": {
+  "Density": {
+   "frac_node_values_inside_per_node_train_envelope": 0.9967665334363349,
+   "frac_inside_envelope_plus_5pct": 0.9994095321264233,
+   "pred_global_min": 0.09284372371870757,
+   "pred_global_max": 2.404293717343429,
+   "train_global_min": 0.08314041793346405,
+   "train_global_max": 2.402078866958618
+  },
+  "Pressure": {
+   "frac_node_values_inside_per_node_train_envelope": 0.9974283747019111,
+   "frac_inside_envelope_plus_5pct": 0.999267792966782,
+   "pred_global_min": 9236.817644389219,
+   "pred_global_max": 270760.2390521826,
+   "train_global_min": 8079.0087890625,
+   "train_global_max": 268580.03125
+  },
+  "Temperature": {
+   "frac_node_values_inside_per_node_train_envelope": 0.9993754408356564,
+   "frac_inside_envelope_plus_5pct": 0.9999761528902026,
+   "pred_global_min": 304.90396858714985,
+   "pred_global_max": 399.140952391561,
+   "train_global_min": 304.7058410644531,
+   "train_global_max": 399.6035461425781
+  }
+ },
+ "reloaded_file": {
+  "n_samples": 200,
+  "keys": [
+   "Compression_ratio",
+   "Density",
+   "Efficiency",
+   "Massflow",
+   "Pressure",
+   "Temperature"
+  ],
+  "field_length": 29773,
+  "all_finite": true,
+  "density_max_rel_deviation_from_P_over_287T": 0.0
+ },
+ "file": "submissions/gp_v1.pkl",
+ "file_size_mb": 142.944989,
+ "spotcheck_test_ids": [
+  1189,
+  1018
+ ]
+}
