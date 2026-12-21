@@ -67,3 +67,12 @@ def test_evaluate_derives_density_and_total():
 def test_interval_coverage():
     ref = np.array([0.0, 1.0, 3.0, 10.0])
     assert m.interval_coverage(ref, np.zeros(4), np.ones(4)) == 0.5  # |x| <= 1.96 -> 0 and 1
+
+
+def test_evaluate_scalars():
+    ref = np.array([[1.0, 2.0, 4.0], [2.0, 4.0, 8.0]])
+    out = m.evaluate_scalars(ref, ref * 1.1)
+    for n in m.SCALAR_NAMES:
+        assert out[f"rrmse_{n}"] == pytest.approx(0.1)
+    assert out["scalar_mean_rrmse"] == pytest.approx(0.1)
+    assert "total_error" not in out

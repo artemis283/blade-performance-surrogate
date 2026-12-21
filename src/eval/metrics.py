@@ -106,3 +106,15 @@ def interval_coverage(ref: np.ndarray, mean: np.ndarray, std: np.ndarray, z: flo
     """Fraction of ref values inside mean +/- z*std (default: central 95% Gaussian interval)."""
     ref, mean, std = (np.asarray(a, dtype=np.float64) for a in (ref, mean, std))
     return float(np.mean(np.abs(ref - mean) <= z * std))
+
+
+def evaluate_scalars(ref_scalars: np.ndarray, pred_scalars: np.ndarray, scalar_names=SCALAR_NAMES) -> dict:
+    """Scalar-only metrics (for models without field outputs): RRMSE, R^2, %RMSE/range per scalar,
+    plus scalar_mean_rrmse = mean of the three scalar RRMSEs (NOT comparable to total_error)."""
+    out = {}
+    for j, name in enumerate(scalar_names):
+        out[f"rrmse_{name}"] = rrmse_scalar(ref_scalars[:, j], pred_scalars[:, j])
+        out[f"r2_{name}"] = r2_score(ref_scalars[:, j], pred_scalars[:, j])
+        out[f"pct_rmse_range_{name}"] = pct_rmse_range(ref_scalars[:, j], pred_scalars[:, j])
+    out["scalar_mean_rrmse"] = float(np.mean([out[f"rrmse_{n}"] for n in scalar_names]))
+    return out

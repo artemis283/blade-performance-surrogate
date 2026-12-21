@@ -9,7 +9,13 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 references/
-mlruns/
-mlartifacts/
-models/
-submissions/
+/mlruns/
+/mlartifacts/
+/models/
+/submissions/
+/runs/
+/mlruns_remote/
+/logs/
+results_bundle.tar.gz
+data/processed/SHA256SUMS
+reports/results/cnn1d/smoke_*/

@@ -20,6 +20,7 @@ torch==2.16.0        # MLP baseline; CPU build is enough
 # --- experiment tracking and tests ---
 mlflow==3.18.2       # local SQLite store in mlruns/
 pytest==9.2.0
+PyYAML==6.0.5        # experiment configs (configs/*.yaml)
 
 # --- EDA / plots ---
 pandas==3.1.2

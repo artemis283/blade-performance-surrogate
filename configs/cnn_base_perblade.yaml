@@ -1,0 +1,37 @@
+# CNN-Base (Forrester et al. GT2026, Fig. 6 top + prediction head), Rotor37 adaptation.
+name: cnn_base_perblade
+model: cnn_base
+mlflow_experiment: rotor37-cnn1d
+device: auto            # cuda -> mps -> cpu
+
+data:
+  rings: [27, 101]      # aerofoil block of the O-grid: 74 rings x 216 points -> 15,984-point "3D spiral"
+  resample: null        # e.g. [101, 300] to match the paper's 30,300 points
+  coord_scaling: per_blade_minmax   # experiment: paper scaling
+  limit_train: null     # smoke tests only
+
+encoder:                # Fig. 6: Conv1d k=3 s=2, channels 32..1024, -> 1024 -> 128
+  channels: [32, 64, 128, 256, 512, 1024]
+  kernel: 3
+  stride: 2
+  fc_hidden: 1024
+  embed_dim: 128
+  pooling: mean         # not specified in the paper (see src/models/cnn1d.py)
+  batchnorm: true
+  negative_slope: 0.2
+
+head:                   # MLP on [embedding (128), Omega, P] -> 3 standardised scalars
+  hidden: [256, 256]
+  dropout: 0.0
+
+train:                  # paper: "trained in an identical manner" to CNN-Physics
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 32
+  epochs: 100           # max epochs; tune stage early-stops on val and main uses the median best epoch
+  early_stopping_patience: 20
+  checkpoint_every: 5
+
+eval:
+  seeds: [0, 1, 2, 3, 4]
+  min_curve_size: 6

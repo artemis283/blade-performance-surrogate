@@ -1,0 +1,47 @@
+# CNN-Physics (CLIP) + SVR (Forrester et al. GT2026, Sec. 5), Rotor37 adaptation.
+# Stage 1: contrastive alignment of geometry (1D CNN) and surface Pressure (linear projection).
+# Stage 2: geometry encoder frozen; one SVR (poly-2 kernel) per scalar on [embedding, Omega, P].
+name: smoke_clip_svr
+model: clip_svr
+mlflow_experiment: rotor37-cnn1d-smoke
+device: auto
+
+data:
+  rings: [27, 101]
+  resample: null
+  coord_scaling: global_std   # global_std (default) | per_blade_minmax (paper)
+  limit_train: 50        # SMOKE TEST: 50 training samples
+
+encoder:
+  channels: [32, 64, 128, 256, 512, 1024]
+  kernel: 3
+  stride: 2
+  fc_hidden: 1024
+  embed_dim: 128
+  pooling: mean
+  batchnorm: true
+  negative_slope: 0.2
+
+clip:
+  init_temperature: 0.07     # learnable (CLIP initialisation)
+
+train:                        # paper settings
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 32              # paper: 32; to be tested larger later
+  epochs: 4             # SMOKE TEST
+  checkpoint_every: 2
+
+svr:
+  embedding: raw              # raw encoder output (standardised) | normalized (L2, CLIP space)
+  degree: 2
+  gamma: scale
+  coef0: 1.0
+  C: 1.0                      # used only if no tune results exist
+  epsilon: 0.1
+  C_grid: [0.1, 1.0, 10.0, 100.0, 1000.0]
+  epsilon_grid: [0.01, 0.1]
+
+eval:
+  seeds: [0, 1]
+  min_curve_size: 6

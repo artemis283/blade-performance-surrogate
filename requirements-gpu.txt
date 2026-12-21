@@ -1,0 +1,13 @@
+# Training-only dependencies for a Linux GPU machine (Python 3.11).
+# No plaid / pyCGNS: the GPU machine only reads data/processed/*.npz (numpy).
+# On Linux x86_64, the PyPI torch wheel bundles CUDA; it needs an NVIDIA driver recent enough for it.
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+torch==2.16.0
+mlflow==3.18.2
+PyYAML==6.0.5
+pytest==9.2.0
+pandas==3.1.2
+matplotlib==3.11.2

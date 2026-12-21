@@ -56,7 +56,13 @@ def hardware_info() -> dict:
         import torch
 
         info["torch"] = torch.__version__
-        info["hw_device"] = "cuda" if torch.cuda.is_available() else "cpu"
+        if torch.cuda.is_available():
+            info["hw_device"] = "cuda"
+            info["hw_gpu"] = torch.cuda.get_device_name(0)
+        elif getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+            info["hw_device"] = "mps"
+        else:
+            info["hw_device"] = "cpu"
     except ImportError:
         info["hw_device"] = "cpu"
     return info
