@@ -1,0 +1,104 @@
+{
+ "train+val": {
+  "0": {
+   "best_epoch": 81,
+   "metrics": {
+    "rrmse_Massflow": 0.004652014905685056,
+    "r2_Massflow": 0.9792965687355359,
+    "pct_rmse_range_Massflow": 3.357104260413426,
+    "rrmse_Compression_ratio": 0.004784231586212651,
+    "r2_Compression_ratio": 0.9782693969817812,
+    "pct_rmse_range_Compression_ratio": 3.682927207755443,
+    "rrmse_Efficiency": 0.00934902330068649,
+    "r2_Efficiency": 0.15992245345438727,
+    "pct_rmse_range_Efficiency": 18.5249107153581,
+    "scalar_mean_rrmse": 0.0062617565975280655
+   },
+   "train_time_s": 234.96321552497102,
+   "energy": {
+    "energy_wh": 4.828738087965713,
+    "mean_power_w": 73.95204545454546
+   }
+  },
+  "1": {
+   "best_epoch": 81,
+   "metrics": {
+    "rrmse_Massflow": 0.006693019814004,
+    "r2_Massflow": 0.9570443250837316,
+    "pct_rmse_range_Massflow": 4.835639743001743,
+    "rrmse_Compression_ratio": 0.0060237243952021135,
+    "r2_Compression_ratio": 0.9653915626004724,
+    "pct_rmse_range_Compression_ratio": 4.647808669238717,
+    "rrmse_Efficiency": 0.011638561355663513,
+    "r2_Efficiency": -0.29628615047343776,
+    "pct_rmse_range_Efficiency": 23.0116031354534,
+    "scalar_mean_rrmse": 0.008118435188289875
+   },
+   "train_time_s": 240.8952061450109,
+   "energy": {
+    "energy_wh": 4.922302848456634,
+    "mean_power_w": 73.3758659217877
+   }
+  },
+  "2": {
+   "best_epoch": 81,
+   "metrics": {
+    "rrmse_Massflow": 0.004614566546735142,
+    "r2_Massflow": 0.9790254689966338,
+    "pct_rmse_range_Massflow": 3.3790124668529624,
+    "rrmse_Compression_ratio": 0.004514747492738656,
+    "r2_Compression_ratio": 0.9800521969425553,
+    "pct_rmse_range_Compression_ratio": 3.5286191123522674,
+    "rrmse_Efficiency": 0.004758901299617409,
+    "r2_Efficiency": 0.7837308319586718,
+    "pct_rmse_range_Efficiency": 9.399261657843885,
+    "scalar_mean_rrmse": 0.004629405113030403
+   },
+   "train_time_s": 251.65209403797053,
+   "energy": {
+    "energy_wh": 5.015929243377844,
+    "mean_power_w": 71.62129032258065
+   }
+  },
+  "3": {
+   "best_epoch": 81,
+   "metrics": {
+    "rrmse_Massflow": 0.0053014180072119095,
+    "r2_Massflow": 0.972898981510373,
+    "pct_rmse_range_Massflow": 3.840930696028451,
+    "rrmse_Compression_ratio": 0.005587949980608504,
+    "r2_Compression_ratio": 0.969690914078717,
+    "pct_rmse_range_Compression_ratio": 4.349543369957934,
+    "rrmse_Efficiency": 0.010918657830773278,
+    "r2_Efficiency": -0.16218496406097005,
+    "pct_rmse_range_Efficiency": 21.788837558971313,
+    "scalar_mean_rrmse": 0.00726934193953123
+   },
+   "train_time_s": 227.2008713700343,
+   "energy": {
+    "energy_wh": 4.682373059643639,
+    "mean_power_w": 74.38814371257484
+   }
+  },
+  "4": {
+   "best_epoch": 81,
+   "metrics": {
+    "rrmse_Massflow": 0.004549965550013744,
+    "r2_Massflow": 0.979729143116911,
+    "pct_rmse_range_Massflow": 3.321847711067125,
+    "rrmse_Compression_ratio": 0.004459763818797706,
+    "r2_Compression_ratio": 0.9805799142492876,
+    "pct_rmse_range_Compression_ratio": 3.4816316188909697,
+    "rrmse_Efficiency": 0.005240501385419717,
+    "r2_Efficiency": 0.732996698055242,
+    "pct_rmse_range_Efficiency": 10.44370872907545,
+    "scalar_mean_rrmse": 0.004750076918077056
+   },
+   "train_time_s": 220.81419781100703,
+   "energy": {
+    "energy_wh": 4.623335203688675,
+    "mean_power_w": 75.49873493975905
+   }
+  }
+ }
+}

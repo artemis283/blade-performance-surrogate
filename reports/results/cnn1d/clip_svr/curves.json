@@ -1086,6 +1086,93 @@
     "energy_wh": 5.779660208571951,
     "mean_power_w": 70.96040540540541
    }
+  },
+  "2": {
+   "C": [
+    10.0,
+    10.0,
+    100.0
+   ],
+   "epsilon": [
+    0.01,
+    0.01,
+    0.1
+   ],
+   "metrics": {
+    "rrmse_Massflow": 0.003833742082773761,
+    "r2_Massflow": 0.9855475087655162,
+    "pct_rmse_range_Massflow": 2.804884755686252,
+    "rrmse_Compression_ratio": 0.0037441309967570246,
+    "r2_Compression_ratio": 0.9862415585566288,
+    "pct_rmse_range_Compression_ratio": 2.9305009471453,
+    "rrmse_Efficiency": 0.003386289005441428,
+    "r2_Efficiency": 0.8895223219324945,
+    "pct_rmse_range_Efficiency": 6.7179026159504875,
+    "scalar_mean_rrmse": 0.0036547206949907375
+   },
+   "train_time_s": 280.8440209379769,
+   "energy": {
+    "energy_wh": 5.649642544613612,
+    "mean_power_w": 72.43896713615024
+   }
+  },
+  "3": {
+   "C": [
+    10.0,
+    10.0,
+    100.0
+   ],
+   "epsilon": [
+    0.01,
+    0.01,
+    0.1
+   ],
+   "metrics": {
+    "rrmse_Massflow": 0.004434406416586361,
+    "r2_Massflow": 0.9807023399374283,
+    "pct_rmse_range_Massflow": 3.241126566955145,
+    "rrmse_Compression_ratio": 0.004330597643902915,
+    "r2_Compression_ratio": 0.9816406341759417,
+    "pct_rmse_range_Compression_ratio": 3.385213654528919,
+    "rrmse_Efficiency": 0.0038255736768018347,
+    "r2_Efficiency": 0.8585843651079159,
+    "pct_rmse_range_Efficiency": 7.600552247182117,
+    "scalar_mean_rrmse": 0.004196859245763704
+   },
+   "train_time_s": 271.29944605199853,
+   "energy": {
+    "energy_wh": 5.4801036071168046,
+    "mean_power_w": 72.76576923076922
+   }
+  },
+  "4": {
+   "C": [
+    10.0,
+    10.0,
+    100.0
+   ],
+   "epsilon": [
+    0.01,
+    0.01,
+    0.1
+   ],
+   "metrics": {
+    "rrmse_Massflow": 0.004862708393133764,
+    "r2_Massflow": 0.9765557091403972,
+    "pct_rmse_range_Massflow": 3.5724175576915527,
+    "rrmse_Compression_ratio": 0.004693827432261062,
+    "r2_Compression_ratio": 0.9782207290504232,
+    "pct_rmse_range_Compression_ratio": 3.6870490492832233,
+    "rrmse_Efficiency": 0.003922753088397102,
+    "r2_Efficiency": 0.851302551022963,
+    "pct_rmse_range_Efficiency": 7.79378092179063,
+    "scalar_mean_rrmse": 0.00449309630459731
+   },
+   "train_time_s": 265.15720405697357,
+   "energy": {
+    "energy_wh": 5.368254545175367,
+    "mean_power_w": 72.8523
+   }
   }
  }
 }
