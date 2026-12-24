@@ -115,6 +115,35 @@
     "energy_wh": 6.407810043092569,
     "mean_power_w": 71.98268595041323
    }
+  },
+  "4": {
+   "C": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "epsilon": [
+    0.01,
+    0.01,
+    0.1
+   ],
+   "metrics": {
+    "rrmse_Massflow": 0.004964607359448295,
+    "r2_Massflow": 0.9757007020254771,
+    "pct_rmse_range_Massflow": 3.636976778084828,
+    "rrmse_Compression_ratio": 0.004808077473674274,
+    "r2_Compression_ratio": 0.9774064457328104,
+    "pct_rmse_range_Compression_ratio": 3.755342259684528,
+    "rrmse_Efficiency": 0.006276017675292782,
+    "r2_Efficiency": 0.6191985133864516,
+    "pct_rmse_range_Efficiency": 12.472277139660198,
+    "scalar_mean_rrmse": 0.0053495675028051165
+   },
+   "train_time_s": 407.52218814699154,
+   "energy": {
+    "energy_wh": 7.823004238870409,
+    "mean_power_w": 68.61805825242719
+   }
   }
  }
 }
